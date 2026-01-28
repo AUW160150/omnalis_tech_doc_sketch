@@ -345,9 +345,6 @@ Projected Impact: +180 eligible patients, -3 months enrollment time
 
 ---
 
-## Contact
-For technical questions or demo requests, contact the Omnalis team.
-
 
 ```mermaid
 graph TB
