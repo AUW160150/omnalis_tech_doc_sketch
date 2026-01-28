@@ -1,90 +1,55 @@
-# omnalis_tech_doc_sketch
-Draft
+```mermaid
 graph TB
-    A[User Interface<br/>Upload Protocol & Select Sites] --> B[Orchestration Layer<br/>Agentic AI System]
+    subgraph "Presentation Layer"
+        WEB[Web UI]
+        API[REST API]
+    end
     
-    B --> C[Fine-tuned Models<br/>Extract & Classify]
-    B --> D[Vector Database<br/>Semantic Search]
-    B --> E[Rule Engine<br/>Validate Logic]
-    B --> F[Site Data Store<br/>Query Capabilities]
-    B --> G[Report Generator<br/>Compile Findings]
+    subgraph "Business Logic Layer"
+        ORCH[Orchestration Agent<br/>LangGraph/Custom]
+        
+        subgraph "AI Components"
+            FT1[Protocol Parser<br/>Fine-tuned GPT-4]
+            FT2[Risk Classifier<br/>Fine-tuned Claude]
+            EMB[Embedding Model<br/>text-embedding-3]
+        end
+        
+        subgraph "Processing Components"
+            RULE[Rule Engine<br/>Python + FHIR]
+            VAL[Validator<br/>ICH E6 Compliance]
+            SIM[Scenario Simulator<br/>Monte Carlo]
+        end
+    end
     
-    C --> H[Data Layer]
-    D --> H
-    E --> H
-    F --> H
-    G --> H
+    subgraph "Data Layer"
+        VDB[(Vector DB<br/>Pinecone)]
+        RELDB[(PostgreSQL<br/>FHIR Schema)]
+        CACHE[(Redis<br/>Cache)]
+    end
     
-    H --> I[Protocol PDFs]
-    H --> J[EHR Exports]
-    H --> K[Site Profiles]
-    H --> L[FDA Guidance]
-    H --> M[Lab Catalogs]
+    subgraph "External Services"
+        LLM[OpenAI API]
+        FHIR[FHIR Server]
+        S3[AWS S3]
+    end
     
-    style A fill:#e1f5ff
-    style B fill:#fff4e1
-    style H fill:#f0f0f0
+    WEB --> API
+    API --> ORCH
+    ORCH --> FT1
+    ORCH --> FT2
+    ORCH --> EMB
+    ORCH --> RULE
+    ORCH --> VAL
+    ORCH --> SIM
+    FT1 --> LLM
+    FT2 --> LLM
+    EMB --> VDB
+    RULE --> RELDB
+    VAL --> RELDB
+    SIM --> CACHE
+    RELDB --> FHIR
+    VDB --> S3
+    
+    style ORCH fill:#fff4e1
+    style WEB fill:#e1f5ff
 ```
-
----
-
-## **VERSION 7: Data Flow Diagram (Shows What Moves Where)**
-```
-PHASE 1: INGESTION
-==================
-Protocol.pdf  ──┐
-TPP.docx      ──┼──→  Document Parser  ──→  Vector DB
-SAP.docx      ──┘                             (Indexed chunks)
-
-
-PHASE 2: EXTRACTION
-===================
-Vector DB  ──→  Retrieval  ──→  Fine-tuned Model  ──→  Structured Rules
-                                                         {criteria: [...]}
-
-
-PHASE 3: VALIDATION  
-====================
-Structured Rules  ──┐
-                    ├──→  Rule Engine  ──→  Validation Results
-Site Data       ────┘                        {pass/fail + evidence}
-
-
-PHASE 4: ANALYSIS
-=================
-Validation Results  ──→  Agent Reasoner  ──→  Gap Analysis
-                                               Risk Scoring
-                                               Recommendations
-
-
-PHASE 5: REPORTING
-==================
-All Results  ──→  Report Generator  ──→  Readiness Dossier.pdf
-                                         (Evidence + Recommendations)
-```
-
----
-
-## **BONUS: Component Detail Table**
-```
-┌───────────────┬──────────────────────┬─────────────────────────┐
-│  Component    │  Technology          │  Purpose                │
-├───────────────┼──────────────────────┼─────────────────────────┤
-│ Fine-tuned    │ GPT-4 + LoRA on      │ Extract eligibility     │
-│ Models        │ 10K protocols        │ criteria, classify risks│
-├───────────────┼──────────────────────┼─────────────────────────┤
-│ Vector DB     │ Pinecone / Weaviate  │ Semantic search across  │
-│               │                      │ large documents         │
-├───────────────┼──────────────────────┼─────────────────────────┤
-│ Rule Engine   │ Python + FHIR libs   │ Execute protocol-as-code│
-│               │                      │ against real data       │
-├───────────────┼──────────────────────┼─────────────────────────┤
-│ Site Data     │ PostgreSQL + FHIR    │ Store site capabilities │
-│ Store         │ schema               │ and EHR summaries       │
-├───────────────┼──────────────────────┼─────────────────────────┤
-│ Orchestrator  │ LangGraph / Custom   │ Multi-step workflow     │
-│               │ agent framework      │ coordination            │
-├───────────────┼──────────────────────┼─────────────────────────┤
-│ Report Gen    │ Python + docx/PDF    │ Generate audit-ready    │
-│               │ libraries            │ reports                 │
-└───────────────┴──────────────────────┴─────────────────────────┘
