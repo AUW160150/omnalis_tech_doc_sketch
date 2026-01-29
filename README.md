@@ -2,7 +2,7 @@
 
 ## Technical Overview: Clinical Trial Readiness Orchestration
 
-### High-Level System Architecture
+### High-Level Architecture
 ```mermaid
 graph TB
     subgraph "Client Interface Layer"
@@ -132,29 +132,27 @@ sequenceDiagram
 
 ## Technology Stack
 
-| Layer | Component | Technology | Purpose | Annual Cost |
-|-------|-----------|------------|---------|-------------|
-| **Frontend** | Web UI | React + TypeScript | User interface | Included |
+| Layer | Component | Technology | Purpose | 
+|-------|-----------|------------|---------|
+| **Frontend** | Web UI | React + TypeScript | User interface |
 | | Dashboard | Plotly/D3.js | Data visualization | Included |
-| **AI/ML** | LLM API | OpenAI GPT-4 Turbo | Protocol parsing | ~$15K |
-| | LLM API | Anthropic Claude 3.5 | Risk classification | ~$10K |
-| | Fine-tuning | OpenAI Fine-tuning | Custom models | ~$5K |
-| | Embeddings | text-embedding-3 | Vector generation | ~$2K |
-| **Orchestration** | Agent Framework | LangGraph | Workflow coordination | Open source |
-| | Task Queue | Celery + Redis | Async processing | ~$2K |
-| **Data** | Vector DB | Pinecone (Standard) | Semantic search | ~$12K |
-| | Relational DB | AWS RDS PostgreSQL | Structured data | ~$8K |
-| | Cache | Redis (ElastiCache) | Performance | ~$3K |
-| | Storage | AWS S3 | Document storage | ~$1K |
-| **Processing** | Rule Engine | Python + FHIR libs | Protocol execution | Open source |
+| **AI/ML** | LLM API | OpenAI GPT-4 Turbo | Protocol parsing |
+| | LLM API | Anthropic Claude 3.5 | Risk classification | 
+| | Fine-tuning | OpenAI Fine-tuning | Custom models |
+| | Embeddings | text-embedding-3 | Vector generation | 
+| **Orchestration** | Agent Framework | LangGraph | Workflow coordination | 
+| | Task Queue | Celery + Redis | Async processing |
+| **Data** | Vector DB | Pinecone (Standard) | Semantic search | 
+| | Relational DB | AWS RDS PostgreSQL | Structured data | 
+| | Cache | Redis (ElastiCache) | Performance | 
+| | Storage | AWS S3 | Document storage | 
+| **Processing** | Rule Engine | Python + FHIR libs | Protocol execution | 
 | | Simulator | NumPy/SciPy | Monte Carlo | Open source |
-| **Infrastructure** | Compute | AWS ECS/Fargate | Container hosting | ~$15K |
-| | Networking | AWS VPC + LB | Security & routing | ~$5K |
-| | Monitoring | DataDog | Observability | ~$5K |
-| | Security | AWS Security Suite | HIPAA compliance | ~$10K |
-| **Total Estimated Annual Infrastructure Cost** | | | | **~$93K** |
+| **Infrastructure** | Compute | AWS ECS/Fargate | Container hosting | 
+| | Networking | AWS VPC + LB | Security & routing | 
+| | Monitoring | DataDog | Observability |
+| | Security | AWS Security Suite | HIPAA compliance |
 
-*Note: Scales with usage | Excludes development costs*
 
 ---
 
