@@ -330,7 +330,7 @@ graph LR
 
 ### Sample Finding
 ```
-⚠️ CRITICAL: EGFR Timing Window
+CRITICAL: EGFR Timing Window
 
 Impact: 60% reduction in eligible population
 Affected Sites: 7/10
