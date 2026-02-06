@@ -396,6 +396,10 @@ graph TB
     RELDB --> FHIR
     VDB --> S3
     
-    style ORCH fill:#fff4e1
-    style WEB fill:#e1f5ff
+    style ORCH fill:#ffd700,stroke:#333,stroke-width:2px,color:#000
+    style WEB fill:#0066cc,stroke:#333,stroke-width:2px,color:#fff
+    
+    style FT1 fill:#f0f0f0,stroke:#333,stroke-width:1px,color:#000
+    style FT2 fill:#f0f0f0,stroke:#333,stroke-width:1px,color:#000
+    style EMB fill:#f0f0f0,stroke:#333,stroke-width:1px,color:#000
 ```
